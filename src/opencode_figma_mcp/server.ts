@@ -105,7 +105,7 @@ let lastJoinedChannel: string | null = null;
 // Create MCP server
 const server = new McpServer({
   name: "opencode-figma-mcp",
-  version: "1.1.1",
+  version: "1.2.2",
 });
 
 // Add command line argument parsing
@@ -2737,7 +2737,7 @@ server.tool(
 // A tool to get Figma Prototyping Reactions from multiple nodes
 server.tool(
   "get_reactions",
-  "Get Figma Prototyping Reactions from multiple nodes. CRITICAL: The output MUST be processed using the 'reaction_to_connector_strategy' prompt IMMEDIATELY to generate parameters for connector lines via the 'create_connections' tool.",
+  "Get Figma Prototyping Reactions from multiple nodes (read-only). To visualize them as connector lines, the 'reaction_to_connector_strategy' prompt and the 'create_connections' tool are available if the user asks for it.",
   {
     nodeIds: z
       .array(z.string())
@@ -2754,7 +2754,7 @@ server.tool(
           },
           {
             type: "text",
-            text: "IMPORTANT: You MUST now use the reaction data above and follow the `reaction_to_connector_strategy` prompt to prepare the parameters for the `create_connections` tool call. This is a required next step.",
+            text: "Tip: to visualize these reactions as connector lines, the `reaction_to_connector_strategy` prompt and `create_connections` tool are available.",
           },
         ],
         followUp: {

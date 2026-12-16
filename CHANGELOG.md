@@ -4,6 +4,20 @@ Semua perubahan penting pada OpenCode Figma MCP dicatat di sini. Format mengikut
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-17
+
+### Fixed
+
+- `set_multiple_text_contents` hanya mengganti teks; sorotan fill oranye sementara dihapus karena bisa tertinggal di file dan menambah override fill di dalam instance.
+- Output dan deskripsi `get_reactions` tidak lagi memerintahkan agent ("IMPORTANT: You MUST …", "CRITICAL … IMMEDIATELY") memanggil `create_connections`; kini hanya catatan opsional bahwa prompt `reaction_to_connector_strategy` dan tool `create_connections` tersedia.
+- Versi yang dilaporkan server MCP dan UI plugin kini sama dengan versi paket (sebelumnya masih 1.1.1).
+
+## [1.2.1] - 2026-12-17
+
+### Fixed
+
+- `get_reactions` dan `scan_text_nodes` tidak lagi mengubah node: sorotan stroke oranye (`get_reactions`) dan fill oranye (`scan_text_nodes`) dihapus. Sebelumnya sorotan bisa tertinggal permanen di file (pemanggilan beruntun, plugin ditutup sebelum dipulihkan) dan meninggalkan override di dalam instance. Sisa oranye dari versi lama bisa dibersihkan dengan `reset_instance_overrides` atau `set_fills`.
+
 ## [1.2.0] - 2026-10-25
 
 ### Added
